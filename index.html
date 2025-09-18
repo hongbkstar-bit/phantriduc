@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHAN TRI DUC - Advanced Engineering Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e); }
+    50% { background: linear-gradient(45deg, #16213e, #0f3460, #1a4d73); }
+}
+        
+        /* Particle System */
+        .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: #00ffff;
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%, 90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+        .nav-item i {
+    font-size: 1.5rem;   /* chỉnh size icon */
+    color: #00d4ff;      /* màu đồng bộ (neon xanh, hoặc bạn đổi #fff, #000…) */
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover i {
+    color: #fff;         /* đổi màu khi hover */
+}
+        /* Circuit Pattern Overlay */
+        .circuit-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('circuit.png') repeat;
+    z-index: -1;
+    opacity: 0.1;
+    background-image: 
+        linear-gradient(90deg, #00ffff 1px, transparent 1px),
+        linear-gradient(0deg, #00ffff 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: circuitMove 30s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes circuitMove {
+    0%   { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+        /* Matrix Rain Effect */
+        .matrix-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    pointer-events: none;
+}
+
+        /* Floating Navigation Menu */
+        .nav-container {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-item {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 212, 255, 0.1);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.5rem;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.2);
+            background: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 30px #00d4ff;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, #00d4ff, transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .nav-item:hover::before {
+            animation: scan 1s ease-in-out;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) rotate(45deg); opacity: 0; }
+        }
+
+        .nav-tooltip {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 212, 255, 0.9);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover .nav-tooltip {
+            opacity: 1;
+        }
+
+        /* Holographic Navigation Dots */
+        .holo-nav {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .holo-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .holo-dot::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .holo-dot:hover, .holo-dot.active {
+            background: #00d4ff;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        .holo-dot:hover::before, .holo-dot.active::before {
+            border-color: #00d4ff;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 212, 255, 0.3);
+            z-index: 1001;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ff00ff, #00ffff);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ffff, #00d4ff);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 4s ease infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 30px;
+            opacity: 0.8;
+            animation: typewriter 3s steps(50) 1s both;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .hero-description {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeInUp 1s ease 2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #00d4ff, #0080ff);
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: all 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+.award-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img, .slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.award-slider .prev, .award-slider .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.award-slider .prev { left: 10px; }
+.award-slider .next { right: 10px; }
+
+.dots {
+  text-align: center;
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+}
+.dots span {
+  cursor: pointer;
+  height: 10px; width: 10px;
+  margin: 0 4px;
+  background-color: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  display: inline-block;
+}
+.dots .active {
+  background-color: #00d4ff;
+}
+        /* About Section */
+        .about {
+            background: rgba(0, 20, 40, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .profile-card {
+            width: 350px;
+            height: 450px;
+            background: linear-gradient(45deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+        }
+
+        .profile-card:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .about-text h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #00d4ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item:hover {
+            border-color: #00d4ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  z-index: 9998;   /* thấp hơn nút */
+  pointer-events: none;
+}
+
+.lightbox .close,
+.lightbox .prev,
+.lightbox .next {
+  position: absolute;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000; /* Đảm bảo luôn nằm trên ảnh */
+  user-select: none;
+}
+
+.lightbox .close { top: 20px; right: 35px; }
+.lightbox .prev { top: 50%; left: 20px; transform: translateY(-50%); }
+.lightbox .next { top: 50%; right: 20px; transform: translateY(-50%); }
+
+.lightbox .prev:hover,
+.lightbox .next:hover,
+.lightbox .close:hover { color: #aaa; }
+        /* Awards Section */
+        .awards {
+            background: rgba(20, 0, 40, 0.3);
+        }
+
+        .awards-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .awards h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .award-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+.award-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* không đẩy text xuống dưới */
+  min-height: 550px; /* đảm bảo chiều cao đồng bộ */
+}
+
+.award-details {
+  flex-grow: 1;  /* phần mô tả sẽ chiếm khoảng trống còn lại */
+}
+
+.award-slider, .award-image {
+  margin-top: auto; /* luôn ghim slider/ảnh xuống cuối card */
+}
+
+        .award-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: all 0.6s;
+        }
+
+        .award-card:hover::before {
+            left: 100%;
+        }
+
+        .award-year {
+            color: #ff6b35;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .award-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .award-details {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .award-image {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .award-image {
+    width: 100%;
+    aspect-ratio: 4/3;       /* giữ tỷ lệ 4:3 */
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.award-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.award-image:hover {
+    transform: scale(1.05);
+}
+
+        .award-image:hover {
+            border-color: #00d4ff;
+            transform: scale(1.05);
+        }
+
+        /* Research Section */
+        .research {
+            background: rgba(40, 0, 20, 0.3);
+        }
+
+        .research-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .research h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .research-card {
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            margin-bottom: 30px;
+        }
+
+        .research-card h3 {
+            color: #ff00ff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .research-card h4 {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .research-card p, .research-card li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            color: #00d4ff;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: #00d4ff;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: #ff6b35;
+            transform: translateY(-5px);
+        }
+
+        /* Leadership Section */
+        .leadership {
+            background: rgba(0, 40, 20, 0.3);
+        }
+
+        .leadership-container {
+            max-width: 1200px;
+        }
+
+        .leadership h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, #00ff00, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .leadership-card {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .leadership-card:hover {
+            border-color: #00ff00;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .leadership-title {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .leadership-details {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Social Work Section */
+        .social {
+            background: rgba(0, 40, 40, 0.3);
+        }
+
+        .social-container {
+            max-width: 1200px;
+        }
+
+        .social h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, #00ffff, #00ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .social-card {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-card:hover {
+            transform: scale(1.05);
+            border-color: #00ffff;
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .social-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.carousel-item {
+  flex: 0 0 calc(50% - 10px); /* chiếm 50% chiều rộng (2 ảnh full) */
+  margin-right: 10px;
+  aspect-ratio: 4 / 3; /* giữ tỷ lệ 4:3 */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Để hở 1/3 ảnh thứ 3 */
+.carousel-wrapper::after {
+  content: "";
+  flex: 0 0 33%; /* khoảng hiển thị 1/3 ảnh */
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 28px;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 50%;
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+        /* Skills Section */
+        .skills {
+            background: rgba(40, 40, 0, 0.3);
+        }
+
+        .skills-container {
+            max-width: 1200px;
+        }
+
+        .skills h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, #ffff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 0, 0.05);
+            border: 1px solid rgba(255, 255, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-category:hover {
+            border-color: #ffff00;
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #ffff00;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(40, 0, 40, 0.3);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card:hover {
+            border-color: #ff00ff;
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .contact-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border: 2px solid;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .email-btn {
+            border-color: #00d4ff;
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .email-btn:hover {
+            background: #00d4ff;
+            color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .facebook-btn {
+            border-color: #1877f2;
+            color: #1877f2;
+            background: rgba(24, 119, 242, 0.1);
+        }
+
+        .facebook-btn:hover {
+            background: #1877f2;
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.4);
+        }
+
+        .cv-btn {
+            border-color: #ff00ff;
+            color: #ff00ff;
+            background: rgba(255, 0, 255, 0.1);
+        }
+
+        .cv-btn:hover {
+            background: #ff00ff;
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: float-fab 3s ease-in-out infinite;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        @keyframes float-fab {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch1 2s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch2 2s infinite;
+            color: #00d4ff;
+            z-index: -2;
+        }
+
+        @keyframes glitch1 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(-2px, 2px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container, .holo-nav { display: none; }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .profile-card {
+                width: 280px;
+                height: 350px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 80px 5% 50px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Additional Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+.research-container h3 {
+  font-size: 1.5rem;   /* đồng bộ kích thước */
+  font-weight: bold;
+  color: #00e0ff;      /* cho cùng 1 màu */
+  margin-bottom: 0.5rem;
+}
+        .fade-in-up {
+            animation: fadeInUp 1s ease both;
+        }
+        .nav-tooltip {
+    position: absolute;
+    right: 80px;         /* chữ hiện bên phải icon */
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 212, 255, 0.9); /* màu nền tooltip */
+    color: #000;         /* màu chữ */
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    opacity: 0;          /* mặc định ẩn */
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap; /* không xuống dòng */
+}
+
+/* Khi hover icon thì hiện chữ */
+.nav-item:hover .nav-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-5px); /* hiệu ứng trượt nhẹ */
+}
+.research-container h3 {
+  font-size: clamp(1.25rem, 1.1vw + 1rem, 1.6rem);
+  font-weight: 800;
+  color: #00e0ff;                 /* cùng một màu cho cả 2 h3 */
+  letter-spacing: 0.3px;
+  margin: 0 0 .6rem;
+  line-height: 1.2;
+}
+
+/* Tiêu đề cấp 2 trong Research (Classification…, Health Monitoring…) */
+.research-container h4 {
+  font-size: clamp(1.1rem, .9vw + .9rem, 1.4rem);
+  font-weight: 700;
+  color: #e6f3ff;
+  margin: 0 0 .75rem;
+  line-height: 1.25;
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.8);
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.lightbox .prev,
+.lightbox .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 50px;
+  color: white;
+  font-weight: bold;
+  padding: 16px;
+  border-radius: 3px;
+  user-select: none;
+}
+
+.lightbox .prev {
+  left: 20px;
+}
+
+.lightbox .next {
+  right: 20px;
+}
+
+.lightbox .prev:hover,
+.lightbox .next:hover,
+.lightbox .close:hover {
+  color: #aaa;
+}
+.view-more-btn {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;         /* Căn giữa và cách phía trên */
+  padding: 10px 25px;
+  background: linear-gradient(45deg, #00d4ff, #0080ff);
+  color: #000;
+  font-weight: 600;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.view-more-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.5);
+}
+.portfolio-btn {
+    border: 2px solid #ff00ff;      /* viền tím giống nút CV */
+    background: transparent;        /* nền trong suốt */
+    color: #ff00ff;                 /* chữ tím */
+    margin-left: 20px;              /* tạo khoảng cách với nút Explore */
+}
+
+.portfolio-btn:hover {
+    background: #ff00ff;
+    color: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+}
+
+    </style>
+</head>
+<body>
+    
+    <!-- Matrix Rain Background -->
+    <canvas class="matrix-rain" id="matrix"></canvas>
+    
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Circuit Overlay -->
+    <div class="circuit-overlay"></div>
+    
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+    
+    <!-- Holographic Navigation Dots -->
+    <div class="holo-nav">
+        <div class="holo-dot active" data-section="hero"></div>
+        <div class="holo-dot" data-section="about"></div>
+        <div class="holo-dot" data-section="awards"></div>
+        <div class="holo-dot" data-section="research"></div>
+        <div class="holo-dot" data-section="leadership"></div>
+        <div class="holo-dot" data-section="social"></div>
+        <div class="holo-dot" data-section="skills"></div>
+        <div class="holo-dot" data-section="contact"></div>
+    </div>
+    
+    <!-- Floating Navigation Menu -->
+    <div class="nav-container">
+        <div class="nav-menu">
+<div class="nav-item" data-section="about">
+    <i class="fas fa-user"></i>
+    <div class="nav-tooltip">About Me</div>
+</div>
+<div class="nav-item" data-section="awards">
+    <i class="fas fa-trophy"></i>
+    <div class="nav-tooltip">Honors & Awards</div>
+</div>
+<div class="nav-item" data-section="research">
+    <i class="fas fa-flask"></i>
+    <div class="nav-tooltip">Research</div>
+</div>
+<div class="nav-item" data-section="leadership">
+    <i class="fas fa-bullseye"></i>
+    <div class="nav-tooltip">Leadership</div>
+</div>
+<div class="nav-item" data-section="social">
+    <i class="fas fa-handshake"></i>
+    <div class="nav-tooltip">Social Work</div>
+</div>
+<div class="nav-item" data-section="skills">
+    <i class="fas fa-laptop-code"></i>
+    <div class="nav-tooltip">Skills</div>
+</div>
+<div class="nav-item" data-section="contact">
+    <i class="fas fa-envelope"></i>
+    <div class="nav-tooltip">Contact</div>
+</div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="section hero">
+        <div>
+            <h1 class="hero-title glitch" data-text="PHAN TRI DUC">PHAN TRI DUC</h1>
+            <p class="hero-subtitle">Advanced Engineering Pioneer | AI & Robotics Innovator</p>
+            <p class="hero-description">
+                Welcome to my digital universe. I'm PHAN TRI DUC, a Grade 12 visionary at Nguyen Sieu School, 
+                passionate about engineering excellence, artificial intelligence, and robotics innovation. 
+                Journey through my achievements in international competitions and groundbreaking AI research.
+            </p>
+            <a href="#about" class="cta-button">EXPLORE MY JOURNEY</a>
+            <a href="https://drive.google.com/file/d/1ci2kDEyHUw34oNQwARcAaGTxT8AMD1YY/view?usp=drive_link" 
+   class="cta-button portfolio-btn">MY PORTFOLIO</a>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="about-content">
+            <div class="about-image">
+                <div class="profile-card" style="background-image: url('z6920546089607_c9288052b38bd09b8b3a82dfe5d8e06e.jpg'); background-size: cover; background-position: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>GET TO KNOW ME</h2>
+                <p>
+                    I'm PHAN TRI DUC, a Grade 12 student at Nguyen Sieu School, excelling in mathematics and passionate 
+                    about engineering, robotics, and artificial intelligence.
+                </p>
+                <p>
+                    My achievements in robotics competitions and AI research demonstrate my commitment to innovation and 
+                    problem-solving. Active participation in school clubs fosters my teamwork and creativity, shaping me 
+                    into a well-rounded individual ready to tackle global challenges.
+                </p>
+                <p>
+                    I aspire to contribute to advancements in AI and robotics, aiming to make a positive impact on society. 
+                    My journey is driven by a passion for learning, innovation, and a desire to create solutions that improve lives.
+                </p>
+                <div class="tech-badges">
+                    <div class="tech-badge">Robotics</div>
+                    <div class="tech-badge">AI Research</div>
+                    <div class="tech-badge  ">Programming</div>
+                    <div class="tech-badge">Mathematics</div>
+                    <div class="tech-badge">Leadership</div>
+                    <div class="tech-badge">Innovation</div>
+                </div> 
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">7.5</div>
+                        <div class="stat-label">IELTS Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1490</div>
+                        <div class="stat-label">SAT Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Major Awards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Awards Section -->
+    <section id="awards" class="section awards">
+        <div class="awards-container">
+            <h2>HONORS & ACHIEVEMENTS</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">AIGC - Gold Prize</div>
+                    <div class="award-details">
+                        Advanced Innovation Global Competition 2025: Application of AI and Smart Sensors in 
+                        Household Water Safety Monitoring and Alert System. Responsible for sensor signal 
+                        processing and optimization of the real-time alert system.
+                    </div>
+                    <div class="image-gallery">
+                        <div class="award-image">
+                            <img src="1AIGC/z6920623328902_a35b4b84b875ddc0e99ac02b428bd4ec.jpg" alt="Gold Medal">
+                        </div>
+                    </div>
+                </div>
+                <div class="award-card">
+                    <div class="award-year">2025</div>
+<div class="award-title">Gold Medal - 1 IDEA 1 WORLD (i1W)</div>
+<div class="award-details">
+    Awarded Gold Medal at the International Innovation, Design and Startup Competition 
+    (1 IDEA 1 WORLD 2025) in Ankara, Türkiye.  
+    Project: Application of AI and Smart Sensors in Household Water Safety Monitoring 
+    and Real-time Alert System.
+</div>
+<div class="image-gallery">
+    <div class="award-image">
+        <img src="1I1W/z6920620683260_e5a2dc5d87087055f6ef427d48fe3fc4.jpg" alt="Gold Medal Certificate - 1 IDEA 1 WORLD 2025">
+    </div>
+</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-year">2024</div>
+                    <div class="award-title">Top 2 National WRO</div>
+                    <div class="award-details">
+                        Secured second place in the national finals of the World Robot Olympiad, 
+                        demonstrating expertise in LEGO robotics and advanced programming techniques.
+                    </div>
+                    <!-- Slider trong award card -->
+  <div class="award-slider">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="top 2 WRO/z6721957805340_d7041e11b19c2155b5f7cc98047be247.jpg" alt="Award Ceremony">
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="top 2 WRO/z6920149864180_3f5a51e49d61c7fa9d85b6689b416009.jpg" alt="Team Photo">
+      </div>
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="top 2 WRO/z6721957791799_ade4f2d525e4f0341ceff1b2440bb31c.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 4 -->
+      <div class="slide">
+        <img src="top 2 WRO/z6920149864180_3f5a51e49d61c7fa9d85b6689b416009.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 5 -->
+      <div class="slide">
+        <img src="top 2 WRO/z6920607494553_26e5fdf68c49ffaa708199229e915c56.jpg" alt="Robotics Demo">
+      </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Chấm indicator -->
+    <div class="dots"></div>
+  </div>
+</div>
+                
+                <div class="award-card">
+                    <div class="award-year">2024</div>
+                    <div class="award-title">Top 10 ENJOYAI Northern Region</div>
+                    <div class="award-details">
+                        Ranked among the top 10 in the WhalesBot robotics competition for the Northern Region, 
+                        showcasing innovative problem-solving in automated systems.
+                    </div>
+                    <!-- Slider trong award card -->
+  <div class="award-slider">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="top 10 ENJOYAL/z6920615222252_59939fa649689330178dc36b118ccf98.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="top 10 ENJOYAL/z6721971502736_67be8990b4c0c49000ee7177f04bcd63.jpg" alt="Robotics Demo">
+      </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Chấm indicator -->
+    <div class="dots"></div>
+  </div>
+</div>
+                
+                <div class="award-card">
+                    <div class="award-year">2024</div>
+                    <div class="award-title">Top 4 ENJOYAI International</div>
+                    <div class="award-details">
+                        Achieved fourth place globally in the ENJOYAI competition, showcasing international 
+                        competitiveness in robotics and engineering design.
+                    </div>
+                    <div class="image-gallery">
+                        <div class="award-image">
+                        <img src="TOP 4 ENJOYAL/z6920612484219_b5f144a3da16823909be8f5b3aadab63.jpg" alt="Gold Medal">
+                    </div>
+                    </div>
+                </div>
+                
+                <div class="award-card">
+                    <div class="award-year">2024</div>
+                    <div class="award-title">Top 3 VINSTEM</div>
+                    <div class="award-details">
+                        Earned third place in the Vinschool robotics competition, a national platform for 
+                        young innovators in STEM fields.
+                    </div>
+                    <div class="award-slider">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="anh1.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="anh2.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="anh3.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="anh4.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="anh5.jpg" alt="Robotics Demo">
+      </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Chấm indicator -->
+    <div class="dots"></div>
+  </div>
+</div>
+        </div>
+    </section>
+    
+    <!-- Research Section -->
+    <section id="research" class="section research">
+        <div class="research-container">
+            <h2>RESEARCH & INNOVATION</h2>
+            <div class="research-card">
+    <h3>Published Research</h3>
+    <h4>Classification of Diseases of Bean Plant Leaves Using Data Augmentation and Deep Neural Networks</h4>
+    <p><strong>Conference:</strong> The 20th International Conference on Future Information Technology (FutureTech 2025), 
+        April 23-26, 2025, Zhangjiajie & Changsha, China</p>
+    <p>
+        Presented at FutureTech 2025, an international conference focusing on advancements in future information 
+        technology, organized by leading universities and research institutions across Korea, China, USA, Vietnam, 
+        Canada, India, Taiwan, and Japan. 
+    </p>
+    <p>
+        This work introduced a deep learning approach leveraging data augmentation and neural networks for plant 
+        disease classification. The study demonstrated how AI can provide scalable, cost-effective solutions to 
+        critical agricultural challenges.
+    </p>
+    <div class="tech-badges">
+        <span class="tech-badge">Deep Neural Networks</span>
+        <span class="tech-badge">Data Augmentation</span>
+        <span class="tech-badge">Computer Vision</span>
+        <span class="tech-badge">TensorFlow</span>
+        <span class="tech-badge">Python</span>
+    </div>
+</div>
+            
+            <div class="project-grid">
+            <div class="project-card">
+               <h3>Personal Product</h3> 
+<h4>Health Monitoring Wristband</h4>
+<p>
+    <strong>Role:</strong> Lead Developer & Designer<br>
+    <strong>Technologies:</strong> ESP32, MAX30100, MPU6050, LM35, ThingSpeak, MIT App Inventor<br>
+    <strong>Date:</strong> June 2025 - September 2025
+</p>
+<p>
+    Designed and built a smart wristband prototype to track heart rate, SpO₂, temperature, and motion.
+</p>
+<p>
+    Implemented battery monitoring library, integrated sensors with ESP32, and enabled real-time data 
+    transmission to ThingSpeak with mobile app visualization and alert features.
+</p>
+                <div class="image-gallery">
+                    <div class="award-image">
+    <img src="IMG_20250914_153258.jpg" alt="Prototype Design">
+  </div>
+  <div class="award-image">
+    <img src="IMG_20250914_165617.jpg" alt="Mobile App">
+  </div>
+                </div>
+                <a href="https://github.com/DuCpHancm/wristband-healthy-monitoring" class="view-more-btn">View More</a>
+            </div>
+    </section>
+    
+    <!-- Leadership Section -->
+    <section id="leadership" class="section leadership">
+        <div class="leadership-container">
+            <h2>LEADERSHIP</h2>
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <div class="leadership-title">SOS Children's Village Volunteer</div>
+                    <div class="leadership-details">
+                        <p><strong>Date:</strong> Sunday, August 3, 2025</p>
+                        <p><strong>Location:</strong> SOS Children's Village, Pham Than Duat Street, Mai Dich Ward, Cau Giay District, Hanoi</p>
+                        <p><strong>Role:</strong> Local Sponsor & Activity Coordinator</p>
+                        <p>
+                            Organized a joyful lunch for 8 families in the village and coordinated traditional folk games 
+                            to celebrate the start of the 2025—2026 academic year. Specifically managed the statue painting 
+                            activity for children, fostering creativity and bringing joy to the community.
+                        </p>
+                        <div class="carousel-wrapper">
+  <button class="carousel-btn prev">&#10094;</button>
+  <div class="carousel-track">
+    <div class="carousel-item"><img src="IMG_0632.jpg" alt="Family Lunch"></div>
+    <div class="carousel-item"><img src="anh6.jpg" alt="Painting Activity"></div>
+    <div class="carousel-item"><img src="anh7.jpg" alt="Traditional Games"></div>
+    <div class="carousel-item"><img src="anh8.png" alt="Extra 4"></div>
+    <div class="carousel-item"><img src="IMG_0591.jpg" alt="Extra 5"></div>
+    <div class="carousel-item"><img src="IMG_5897.jpg" alt="Extra 5"></div>
+    <div class="carousel-item"><img src="IMG_0611.jpg" alt="Extra 5"></div>
+    <div class="carousel-item"><img src="IMG_5892.jpg" alt="Extra 5"></div>
+    <div class="carousel-item"><img src="IMG_5896.jpg" alt="Extra 5"></div>
+    <div class="carousel-item"><img src="IMG_5901.jpg" alt="Extra 5"></div>
+  </div>
+  <button class="carousel-btn next">&#10095;</button>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Work Section -->
+    <section id="social" class="section social">
+        <div class="social-container">
+            <h2>SOCIAL WORK & ACTIVITIES</h2>
+            <div class="social-grid">
+                <div class="social-card">
+                    <h3 class="social-title">Nguyen Sieu Football Club</h3>
+                    <div class="award-details">
+                        Active member enhancing teamwork and sportsmanship through regular participation. 
+                        Developing leadership skills and physical fitness while building strong friendships 
+                        and school community spirit.
+                    </div>
+                    <div class="award-slider">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="Nguyen Sieu Football/z6920546089607_c9288052b38bd09b8b3a82dfe5d8e06e.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="Nguyen Sieu Football/z6920546058375_349f21ab8010f8b99d095b92864e91f5.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="Nguyen Sieu Football/z6920546079075_dbb8ba6feab85766a16e2b6ba60d0bbb.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="Nguyen Sieu Football/z6920546081853_174e1ac6f625eac2447cf7f458df2d02.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="Nguyen Sieu Football/z6920546092981_c433b6d7abb62b8935233e3cca07ccb2.jpg" alt="Robotics Demo">
+      </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Chấm indicator -->
+    <div class="dots"></div>
+  </div>
+</div>
+                
+                <div class="social-card">
+                    <h3 class="social-title">Innovative Mind of Nguyen Sieu Club</h3>
+                    <div class="award-details">
+                        Contributing to creative projects and fostering innovation within the school community. 
+                        Collaborating on STEM initiatives, organizing tech workshops, and promoting 
+                        scientific thinking among peers.
+                    </div>
+                    <div class="award-slider">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920581584871_3eed303ff2cbce5c5f1d10e9a5b5ba6f.jpg" alt="Robotics Demo">
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920574940583_a7a94c7b41852a6608cadfe11fcce2e0.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920574935402_431eed4ac3d66ba8040e0c16887f29e2.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920574929040_75b34eecdf81ae81530652320339c909.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920574922392_f1ab2d343dacaf82cf81bf23daa1e5c2.jpg" alt="Robotics Demo">
+      </div>
+      <div class="slide">
+        <img src="innovative Mind Nguyen Sieu/z6920574953352_fb35486a9ebd764113426228952942ba.jpg" alt="Robotics Demo">
+      </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <!-- Chấm indicator -->
+    <div class="dots"></div>
+  </div>
+</div>
+                
+                <div class="social-card">
+                    <h3 class="social-title">Academic Excellence</h3>
+                    <div class="award-details">
+                        Maintaining exceptional academic performance while balancing extracurricular activities. 
+                        Tutoring fellow students in mathematics and physics, sharing knowledge and fostering 
+                        collaborative learning environment.
+                    </div>
+                    <div class="image-gallery">
+                        <div class="award-image">
+  <img src="Screenshot 2025-08-19 203817.png" alt="Study Sessions"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="section skills">
+        <div class="skills-container">
+            <h2>TECHNICAL SKILLS & TECHNOLOGIES</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Robotics & Hardware</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">LEGO Mindstorms</span>
+                        <span class="tech-badge">VEX Robotics</span>
+                        <span class="tech-badge">WhalesBot</span>
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">Raspberry Pi</span>
+                        <span class="tech-badge">Sensor Integration</span>
+                        <span class="tech-badge">Motor Control</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Programming & AI</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">C++</span>
+                        <span class="tech-badge">TensorFlow</span>
+                        <span class="tech-badge">OpenCV</span>
+                        <span class="tech-badge">Machine Learning</span>
+                        <span class="tech-badge">Deep Learning</span>
+                        <span class="tech-badge">Data Augmentation</span>
+                        <span class="tech-badge">Computer Vision</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Engineering Tools</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">CAD Design</span>
+                        <span class="tech-badge">3D Modeling</span>
+                        <span class="tech-badge">Circuit Design</span>
+                        <span class="tech-badge">PCB Layout</span>
+                        <span class="tech-badge">Signal Processing</span>
+                        <span class="tech-badge">Data Analysis</span>
+                        <span class="tech-badge">Environmental Sensors</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Team Leadership</span>
+                        <span class="tech-badge">Project Management</span>
+                        <span class="tech-badge">Problem Solving</span>
+                        <span class="tech-badge">Public Speaking</span>
+                        <span class="tech-badge">Mentoring</span>
+                        <span class="tech-badge">Innovation</span>
+                        <span class="tech-badge">Research</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div>
+            <h2>GET IN TOUCH</h2>
+            <div class="contact-info">
+                <p>Let's connect and build the future together.</p>
+            </div>
+                                    
+            <div class="contact-buttons">
+                <a href="mailto:ducphan19092008@gmail.com" class="contact-btn email-btn">
+                Email Me
+                </a>
+                <a href="https://facebook.com/PHANTRIDUC" class="contact-btn facebook-btn" target="_blank">
+                Facebook
+                </a>
+                <a href="https://docs.google.com/document/d/1vFnz7gkZndNbDDWmadGczXw8y8piZVPx9n-NYLL65w4/edit?tab=t.0"
+                   class="contact-btn cv-btn"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close" id="lightbox-close">&times;</span>
+  <img class="lightbox-content" id="lightbox-img" src="">
+  <div class="prev" id="lightbox-prev">&#10094;</div>
+  <div class="next" id="lightbox-next">&#10095;</div>
+</div>
+    
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+    <script>
+        // Particle System
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Random size and position
+                    const size = Math.random() * 4 + 1;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                    particle.style.animationDelay = Math.random() * 20 + 's';
+                    
+                    // Random color
+                    const colors = ['#00ffff', '#ff00ff', '#ffff00', '#00ff00'];
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    // Remove particle after animation
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 25000);
+                }, i * 200);
+            }
+        }
+
+        // Matrix Rain Effect
+        function initMatrix() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            
+            const fontSize = 10;
+            const columns = canvas.width / fontSize;
+            
+            const drops = [];
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#00ffff';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+
+        // Smooth Scrolling Navigation
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item, .holo-dot');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetId = item.dataset.section;
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Scroll Progress and Active Section
+        function updateScrollIndicators() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const sections = document.querySelectorAll('.section');
+            const holoDots = document.querySelectorAll('.holo-dot');
+            
+            window.addEventListener('scroll', () => {
+                // Update progress bar
+                const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                scrollProgress.style.width = scrollPercent + '%';
+                
+                // Update active section
+                const scrollPos = window.scrollY + window.innerHeight / 2;
+                
+                sections.forEach((section, index) => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        holoDots.forEach(dot => dot.classList.remove('active'));
+                        holoDots[index].classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Scroll to Top Function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Intersection Observer for Animations
+        function setupAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.award-card, .social-card, .project-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Continuous Particle Generation
+        function starParticles() {
+            createParticles();
+            setInterval(createParticles, 5000); // Create new particles every 10 seconds
+        }
+
+        // Cursor Trail Effect
+        function createCursorTrail() {
+            const trail = [];
+            const trailLength = 20;
+            
+            document.addEventListener('mousemove', (e) => {
+                const spark = document.createElement('div');
+                spark.style.position = 'fixed';
+                spark.style.left = e.clientX + 'px';
+                spark.style.top = e.clientY + 'px';
+                spark.style.width = '4px';
+                spark.style.height = '4px';
+                spark.style.background = '#00ffff';
+                spark.style.borderRadius = '50%';
+                spark.style.pointerEvents = 'none';
+                spark.style.zIndex = '9999';
+                spark.style.animation = 'sparkFade 0.5s ease-out forwards';
+                
+                document.body.appendChild(spark);
+                
+                setTimeout(() => {
+                    if (spark.parentNode) {
+                        spark.parentNode.removeChild(spark);
+                    }
+                }, 500);
+            });
+        }
+
+        // Add sparkFade animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkFade {
+                0% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Resize Handler
+        function handleResize() {
+            window.addEventListener('resize', () => {
+                const canvas = document.getElementById('matrix');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', () => {
+  // Gắn click cho tất cả ảnh trong gallery
+  document.querySelectorAll('.award-slider, .image-gallery').forEach(gallery => {
+    const images = gallery.querySelectorAll('img');
+    images.forEach((img, index) => {
+      img.addEventListener('click', (e) => {
+        e.preventDefault(); // Ngăn mở ảnh gốc
+        openLightbox(Array.from(images), index);
+      });
+    });
+  });
+
+  // Nút close
+  document.getElementById("lightbox-close").addEventListener('click', closeLightbox);
+  // Nút prev/next
+  document.getElementById("lightbox-prev").addEventListener('click', () => changeLightboxSlide(-1));
+  document.getElementById("lightbox-next").addEventListener('click', () => changeLightboxSlide(1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById("lightbox");
+    if (lightbox.style.display === "flex") {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") changeLightboxSlide(-1);
+      if (e.key === "ArrowRight") changeLightboxSlide(1);
+    }
+  });
+});
+        // Enhanced 3D Tilt Effect for Cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.award-card, .social-card, .project-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+                });
+            });
+        });
+        // Typing Effect for Hero Subtitle
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Download CV Function
+        function downloadCV() {
+            // Create a simple CV content
+            const cvContent = `PHANTRIDUC
+            `;
+            
+            const blob = new Blob([cvContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'PhungDucAn_CV.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        // Khởi chạy các hiệu ứng sau khi trang load
+window.addEventListener('DOMContentLoaded', () => {
+    createParticles();
+    initMatrix();
+    setupNavigation();
+    updateScrollIndicators();   // <- thêm dòng này để fix chấm + thanh tiến trình
+    setupAnimations();
+});
+
+    </script>
+    <!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+</div>
+
+<script>
+const images = document.querySelectorAll('.award-image img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.lightbox .close');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+
+lightbox.addEventListener('click', (e) => {
+    if (e.target !== lightboxImg) {
+        lightbox.style.display = 'none';
+    }
+});
+</script>
+<script>
+document.querySelectorAll('.award-slider').forEach(slider => {
+  const slides = slider.querySelector('.slides');
+  const slideItems = slider.querySelectorAll('.slide');
+  const prevBtn = slider.querySelector('.prev');
+  const nextBtn = slider.querySelector('.next');
+  const dotsContainer = slider.querySelector('.dots');
+
+  let index = 0;
+
+  // Tạo chấm indicator
+  slideItems.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => showSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = dotsContainer.querySelectorAll('span');
+
+  function showSlide(i) {
+    index = i;
+    slides.style.transform = `translateX(${-i * 100}%)`;
+    dots.forEach(d => d.classList.remove('active'));
+    dots[i].classList.add('active');
+  }
+
+  function nextSlide() {
+    index = (index + 1) % slideItems.length;
+    showSlide(index);
+  }
+  function prevSlide() {
+    index = (index - 1 + slideItems.length) % slideItems.length;
+    showSlide(index);
+  }
+
+  nextBtn.addEventListener('click', nextSlide);
+  prevBtn.addEventListener('click', prevSlide);
+
+  // Fullscreen khi click vào ảnh/video
+  slideItems.forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.requestFullscreen) item.requestFullscreen();
+      else if (item.webkitRequestFullscreen) item.webkitRequestFullscreen();
+      else if (item.msRequestFullscreen) item.msRequestFullscreen();
+    });
+  });
+
+  // Hiển thị slide đầu tiên
+  showSlide(0);
+});
+let currentIndex = 0;
+let currentGroup = [];
+
+function openLightbox(group, index) {
+  currentGroup = group;
+  currentIndex = index;
+  document.getElementById("lightbox").style.display = "flex";
+  showLightboxImage();
+
+  // Nếu chỉ 1 ảnh → ẩn nút prev/next
+  if (currentGroup.length <= 1) {
+    document.getElementById("lightbox-prev").style.display = "none";
+    document.getElementById("lightbox-next").style.display = "none";
+  } else {
+    document.getElementById("lightbox-prev").style.display = "block";
+    document.getElementById("lightbox-next").style.display = "block";
+  }
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+function changeLightboxSlide(n) {
+  if (currentGroup.length <= 1) return;
+  currentIndex = (currentIndex + n + currentGroup.length) % currentGroup.length;
+  showLightboxImage();
+}
+
+function showLightboxImage() {
+  document.getElementById("lightbox-img").src = currentGroup[currentIndex].src;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.award-slider, .image-gallery').forEach(gallery => {
+    const images = gallery.querySelectorAll('img');
+    images.forEach((img, index) => {
+      img.addEventListener('click', (e) => {
+        e.preventDefault(); // Ngăn mở ảnh gốc
+        openLightbox(Array.from(images), index);
+      });
+    });
+  });
+
+  // Nút X
+  document.getElementById("lightbox-close").addEventListener('click', closeLightbox);
+  // Nút prev/next
+  document.getElementById("lightbox-prev").addEventListener('click', () => changeLightboxSlide(-1));
+  document.getElementById("lightbox-next").addEventListener('click', () => changeLightboxSlide(1));
+
+  // Bàn phím
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById("lightbox").style.display === "flex") {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") changeLightboxSlide(-1);
+      if (e.key === "ArrowRight") changeLightboxSlide(1);
+    }
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.querySelector(".carousel-track");
+  const items = document.querySelectorAll(".carousel-item");
+  const prevBtn = document.querySelector(".carousel-btn.prev");
+  const nextBtn = document.querySelector(".carousel-btn.next");
+
+  let index = 0;
+  const step = 2; // mỗi lần trượt 2 ảnh
+
+  function updateCarousel() {
+    const itemWidth = items[0].offsetWidth + 10; // width + margin
+    const offset = -(index * itemWidth);
+    track.style.transform = `translateX(${offset}px)`;
+
+    prevBtn.style.display = index === 0 ? "none" : "block";
+    nextBtn.style.display = index >= items.length - step ? "none" : "block";
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (index < items.length - step) {
+      index += step;
+      updateCarousel();
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (index > 0) {
+      index -= step;
+      updateCarousel();
+    }
+  });
+
+  window.addEventListener("resize", updateCarousel);
+  updateCarousel();
+});
+</script>
+<script>
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const sectionId = item.getAttribute('data-section');
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+<script>
+const sections = document.querySelectorAll("section");
+const dots = document.querySelectorAll(".timeline-nav .dot");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+
+    if (scrollY >= sectionTop - sectionHeight / 3) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  dots.forEach((dot) => {
+    dot.classList.remove("active");
+    if (dot.getAttribute("href") === "#" + current) {
+      dot.classList.add("active");
+    }
+  });
+});
+</script>
+</body>
+</html>
